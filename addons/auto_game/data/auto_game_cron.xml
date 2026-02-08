@@ -1,0 +1,12 @@
+<odoo>
+    <record id="ir_cron_auto_game_matches" model="ir.cron">
+        <field name="name">Auto Game: Run Draft Matches</field>
+        <field name="model_id" ref="model_auto_game_match" />
+        <field name="state">code</field>
+        <field name="code">model._cron_run_matches()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+        <field name="active">True</field>
+    </record>
+</odoo>
