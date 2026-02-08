@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+auto_game_bot_access,auto.game.bot,model_auto_game_bot,,1,1,1,1
+auto_game_match_access,auto.game.match,model_auto_game_match,,1,1,1,1

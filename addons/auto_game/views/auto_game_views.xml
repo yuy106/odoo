@@ -1,0 +1,100 @@
+<odoo>
+    <record id="view_auto_game_bot_tree" model="ir.ui.view">
+        <field name="name">auto.game.bot.tree</field>
+        <field name="model">auto.game.bot</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" />
+                <field name="strategy" />
+                <field name="power" />
+                <field name="defense" />
+                <field name="agility" />
+                <field name="spirit" />
+                <field name="rating" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_auto_game_bot_form" model="ir.ui.view">
+        <field name="name">auto.game.bot.form</field>
+        <field name="model">auto.game.bot</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name" />
+                        <field name="strategy" />
+                    </group>
+                    <group string="Attributes" colspan="2">
+                        <field name="power" />
+                        <field name="defense" />
+                        <field name="agility" />
+                        <field name="spirit" />
+                        <field name="rating" readonly="1" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_auto_game_bot" model="ir.actions.act_window">
+        <field name="name">Bots</field>
+        <field name="res_model">auto.game.bot</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="view_auto_game_match_tree" model="ir.ui.view">
+        <field name="name">auto.game.match.tree</field>
+        <field name="model">auto.game.match</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" />
+                <field name="state" />
+                <field name="bot_a_id" />
+                <field name="bot_b_id" />
+                <field name="winner_id" />
+                <field name="rounds" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_auto_game_match_form" model="ir.ui.view">
+        <field name="name">auto.game.match.form</field>
+        <field name="model">auto.game.match</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_run_match" type="object" string="Run Match" class="btn-primary" attrs="{'invisible': [('state', '!=', 'draft')]}" />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,running,done" />
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name" />
+                        <field name="seed" />
+                    </group>
+                    <group string="Bots" colspan="2">
+                        <field name="bot_a_id" />
+                        <field name="bot_b_id" />
+                        <field name="winner_id" readonly="1" />
+                    </group>
+                    <group>
+                        <field name="rounds" readonly="1" />
+                    </group>
+                    <group string="Match Log">
+                        <field name="log" readonly="1" nolabel="1" widget="text" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_auto_game_match" model="ir.actions.act_window">
+        <field name="name">Matches</field>
+        <field name="res_model">auto.game.match</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_auto_game_root" name="Auto Game" sequence="60" />
+    <menuitem id="menu_auto_game_bots" name="Bots" parent="menu_auto_game_root" action="action_auto_game_bot" />
+    <menuitem id="menu_auto_game_matches" name="Matches" parent="menu_auto_game_root" action="action_auto_game_match" />
+</odoo>

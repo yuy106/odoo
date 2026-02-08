@@ -1,0 +1,32 @@
+<odoo>
+    <record id="auto_game_bot_alpha" model="auto.game.bot">
+        <field name="name">Alpha Prism</field>
+        <field name="power">14</field>
+        <field name="defense">10</field>
+        <field name="agility">12</field>
+        <field name="spirit">9</field>
+        <field name="strategy">aggressive</field>
+    </record>
+    <record id="auto_game_bot_beta" model="auto.game.bot">
+        <field name="name">Beta Bastion</field>
+        <field name="power">10</field>
+        <field name="defense">14</field>
+        <field name="agility">9</field>
+        <field name="spirit">12</field>
+        <field name="strategy">defensive</field>
+    </record>
+    <record id="auto_game_bot_gamma" model="auto.game.bot">
+        <field name="name">Gamma Glitch</field>
+        <field name="power">11</field>
+        <field name="defense">9</field>
+        <field name="agility">14</field>
+        <field name="spirit">11</field>
+        <field name="strategy">trickster</field>
+    </record>
+    <record id="auto_game_match_sample" model="auto.game.match">
+        <field name="name">Opening Clash</field>
+        <field name="seed">2025</field>
+        <field name="bot_a_id" ref="auto_game_bot_alpha" />
+        <field name="bot_b_id" ref="auto_game_bot_beta" />
+    </record>
+</odoo>
